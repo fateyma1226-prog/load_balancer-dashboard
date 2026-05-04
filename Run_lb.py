@@ -3,6 +3,7 @@ Real Load Balancer — Complete Demo
 Run: python run_lb.py
 Then open: http://localhost:8080
 """
+import os
 import threading
 import time
 import json
@@ -371,11 +372,12 @@ def main():
     time.sleep(0.5)
     POOL = ServerPool(SERVERS_CONFIG)
 
-    print("\nStarting Load Balancer on port 8080...")
-    lb = HTTPServer(("0.0.0.0", 8080), LBHandler)
+    port = int(os.environ.get("PORT", 8080))
+    print(f"\nStarting Load Balancer on port {port}...")
+    lb = HTTPServer(("0.0.0.0", port), LBHandler)
 
     print("\n" + "="*50)
-    print("  Dashboard: http://localhost:8080")
+    print(f"  Dashboard: http://localhost:{port}")
     print("  Press Ctrl+C to stop")
     print("="*50 + "\n")
 
